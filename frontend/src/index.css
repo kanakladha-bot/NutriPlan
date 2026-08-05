@@ -1,0 +1,235 @@
+/* ==========================================================================
+   NutriPlan — Design Tokens
+   Aesthetic direction: "field notebook meets nutrition lab" —
+   a botanical, hand-charted feel rather than a generic wellness-app look.
+   ========================================================================== */
+
+:root {
+  /* Color */
+  --ink: #1f2a24;          /* deep forest charcoal — primary text / dark surfaces */
+  --ink-soft: #445048;     /* secondary text on light surfaces */
+  --paper: #f7f4ec;        /* warm paper background */
+  --paper-alt: #efe8d8;    /* card / section background */
+  --sage: #6f9569;         /* primary brand green */
+  --sage-deep: #3f5b3c;    /* darker green for hovers / emphasis */
+  --turmeric: #e2a53c;     /* carbs / energy accent */
+  --berry: #a24444;        /* protein accent */
+  --sky: #4c7a93;          /* fat / hydration accent */
+  --line: #d9d0ba;         /* hairline borders on paper */
+  --line-dark: rgba(247, 244, 236, 0.16);
+
+  /* Type */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-card: 0 2px 0 rgba(31, 42, 36, 0.06), 0 12px 24px -16px rgba(31, 42, 36, 0.25);
+  --max-width: 1120px;
+}
+
+body[data-theme="dark"] {
+  --ink: #f2efe6;
+  --ink-soft: #c7c2b3;
+  --paper: #171c19;
+  --paper-alt: #212722;
+  --sage: #8fb888;
+  --sage-deep: #a8d0a1;
+  --turmeric: #f0c26a;
+  --berry: #d38080;
+  --sky: #7fb0cc;
+  --line: #333c35;
+  --line-dark: rgba(23, 28, 25, 0.5);
+}
+
+body[data-theme="dark"] .card,
+body[data-theme="dark"] .food-card,
+body[data-theme="dark"] .food-library__search,
+body[data-theme="dark"] .food-library__tab,
+body[data-theme="dark"] .field input,
+body[data-theme="dark"] .field select,
+body[data-theme="dark"] .field textarea {
+  background: #1e2420;
+  color: var(--ink);
+}
+
+body[data-theme="dark"] .btn-primary {
+  background: var(--sage-deep);
+  color: #14201a;
+}
+body[data-theme="dark"] .btn-primary:hover { background: var(--turmeric); }
+
+body[data-theme="dark"] .stat-card--accent {
+  background: #0f130f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0 0 0.4em;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 700; }
+h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+h3 { font-size: 1.3rem; }
+
+p { margin: 0 0 1em; color: var(--ink-soft); }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+img { max-width: 100%; display: block; }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 999px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-primary:hover { background: var(--sage-deep); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.btn-secondary:hover { background: var(--ink); color: var(--paper); }
+
+.btn-block { width: 100%; }
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select,
+.field textarea {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--sage);
+  outline-offset: 1px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--paper-alt);
+  color: var(--sage-deep);
+  text-transform: capitalize;
+}
+
+.error-text {
+  color: var(--berry);
+  font-size: 0.85rem;
+  margin: -8px 0 12px;
+}
+
+.muted { color: var(--ink-soft); font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,34 @@
+.water-tracker {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.water-tracker__info { flex: 1; }
+.water-tracker__info h3 { margin-bottom: 6px; }
+.water-tracker__info p { margin: 0 0 10px; }
+
+.water-tracker__bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--paper-alt);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.water-tracker__fill {
+  height: 100%;
+  background: var(--sky);
+  transition: width 0.3s ease;
+}
+
+.water-tracker__buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.water-tracker__btn {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+}

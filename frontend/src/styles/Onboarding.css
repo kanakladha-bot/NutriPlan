@@ -1,0 +1,16 @@
+.onboarding {
+  padding: 56px 0 100px;
+}
+
+.onboarding__wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.onboarding__card {
+  max-width: 620px;
+  width: 100%;
+}
+
+.onboarding__card h2 { margin-top: 4px; }
+.onboarding__card > p.muted { margin-bottom: 24px; }

@@ -1,0 +1,26 @@
+.auth-page {
+  padding: 64px 0 100px;
+  min-height: 70vh;
+}
+
+.auth-card-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card {
+  max-width: 420px;
+  width: 100%;
+}
+
+.auth-card h2 { margin-top: 4px; }
+
+.auth-switch {
+  text-align: center;
+  margin-top: 18px;
+}
+
+.auth-switch a {
+  color: var(--sage-deep);
+  font-weight: 600;
+}

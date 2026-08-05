@@ -1,0 +1,42 @@
+.progress-page {
+  padding: 48px 24px 100px;
+}
+
+.progress-page__grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px;
+  margin: 24px 0;
+  align-items: start;
+}
+
+.progress-page__history { margin-top: 20px; }
+
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history-list li {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.history-list li:first-child { border-top: none; }
+
+.history-list__delete {
+  background: none;
+  border: none;
+  color: var(--berry);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 860px) {
+  .progress-page__grid { grid-template-columns: 1fr; }
+}

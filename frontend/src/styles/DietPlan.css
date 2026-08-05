@@ -1,0 +1,63 @@
+.diet-plan {
+  padding: 48px 24px 100px;
+}
+
+.diet-plan__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.diet-plan__header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.diet-plan__print-header {
+  display: none;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .diet-plan__print-header { display: block; margin-bottom: 20px; }
+  .diet-plan__meals { grid-template-columns: 1fr 1fr; }
+  .meal-card { break-inside: avoid; box-shadow: none; }
+  body { background: #fff; }
+}
+
+.diet-plan__meals {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.meal-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.meal-card__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.meal-card__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.meal-card__list li:first-child { border-top: none; }
+
+@media (max-width: 780px) {
+  .diet-plan__meals { grid-template-columns: 1fr; }
+}

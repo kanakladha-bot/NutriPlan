@@ -1,0 +1,55 @@
+.food-library {
+  padding: 48px 24px 100px;
+}
+
+.food-library__controls {
+  margin: 20px 0 28px;
+}
+
+.food-library__search {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+  background: #fff;
+}
+.food-library__search:focus { outline: 2px solid var(--sage); }
+
+.food-library__tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.food-library__tab {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.food-library__tab.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.food-library__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .food-library__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .food-library__grid { grid-template-columns: 1fr; }
+}
